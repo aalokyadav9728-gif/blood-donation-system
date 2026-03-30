@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>Hospitals <span>&amp; Blood Banks</span></h2>
+  {% if user and user.role == 'admin' %}
+    <a class="btn btn-primary" href="{{ url_for('hospital_new') }}">+ Add Hospital</a>
+  {% endif %}
+</div>
+
+{% if user and user.role != 'admin' %}
+  <div class="info-banner">
+    ✓ Showing only <strong>verified</strong> hospitals and blood banks.
+  </div>
+{% endif %}
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>License No.</th>
+        <th>Phone</th>
+        <th>City</th>
+        <th>Verified</th>
+        {% if user and user.role == 'admin' %}
+          <th>Actions</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in hospitals %}
+        <tr>
+          <td><strong>{{ h.name }}</strong></td>
+          <td>{{ h.type.replace('_', ' ').title() }}</td>
+          <td style="font-family:monospace;font-size:13px;">{{ h.license_no }}</td>
+          <td>{{ h.phone }}</td>
+          <td>{{ h.city }}</td>
+          <td>
+            {% if h.verified %}
+              <span class="badge badge-yes">✓ Verified</span>
+            {% else %}
+              <span class="badge badge-pending">Pending</span>
+            {% endif %}
+          </td>
+          {% if user and user.role == 'admin' %}
+            <td>
+              <div class="td-actions">
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('hospital_edit', hospital_id=h.id) }}">Edit</a>
+                <form class="inline" method="post" action="{{ url_for('hospital_delete', hospital_id=h.id) }}">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          {% endif %}
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <div class="em-icon">🏥</div>
+              <p>No verified hospitals found.</p>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

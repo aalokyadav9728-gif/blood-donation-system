@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>City-wise Blood <span>Search</span></h2>
+</div>
+
+<div class="search-card">
+  <form method="post">
+    <div class="search-row">
+      <div class="form-field">
+        <label>City</label>
+        <input name="city" placeholder="e.g. Aizawl, Shillong..." />
+      </div>
+      <div class="form-field">
+        <label>Blood Group</label>
+        <select name="blood_group">
+          <option value="">Any Blood Group</option>
+          {% for bg in blood_groups %}
+            <option value="{{ bg }}">{{ bg }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit" style="flex-shrink:0;">🔍 Search</button>
+    </div>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Hospital / Blood Bank</th>
+        <th>City</th>
+        <th>Blood Group</th>
+        <th>Units Available</th>
+        <th>Last Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in results %}
+        <tr>
+          <td><strong>{{ item.hospital.name }}</strong></td>
+          <td>{{ item.hospital.city }}</td>
+          <td><span class="blood-group-tag">{{ item.blood_group }}</span></td>
+          <td>
+            <strong style="font-size:16px;color:var(--success);">{{ item.units }}</strong>
+            <span style="color:var(--muted);font-size:12px;"> units</span>
+          </td>
+          <td style="color:var(--muted);font-size:13px;">
+            {{ item.updated_at.strftime('%Y-%m-%d') if item.updated_at else '—' }}
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <div class="em-icon">🔍</div>
+              <p>No results yet — enter a city or blood group and hit Search.</p>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

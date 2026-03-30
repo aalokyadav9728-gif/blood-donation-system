@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-section">
+  <img src="{{ url_for('static', filename='homeimage.png') }}" alt="Blood Donation" />
+  <div class="hero-content">
+    <h1>Every Drop Counts.<br><span>Donate Blood, Save Lives.</span></h1>
+    <p>A unified platform for donors, hospitals, and blood banks — managing requests, inventory, and appointments in real time.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="{{ url_for('donor_new') }}">+ Register as Donor</a>
+      <a class="btn btn-emergency" href="{{ url_for('request_new') }}">🚨 Emergency Request</a>
+      <a class="btn btn-secondary" href="{{ url_for('search') }}">Search Blood</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">👤</div>
+    <div class="stat-num">{{ stats.donors }}</div>
+    <div class="stat-label">Registered Donors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🏥</div>
+    <div class="stat-num">{{ stats.hospitals }}</div>
+    <div class="stat-label">Hospitals & Blood Banks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🩸</div>
+    <div class="stat-num">{{ stats.requests }}</div>
+    <div class="stat-label">Blood Requests</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📦</div>
+    <div class="stat-num">{{ stats.inventory }}</div>
+    <div class="stat-label">Inventory Records</div>
+  </div>
+</div>
+
+<div class="emergency-banner">
+  <div class="emergency-pulse"></div>
+  <p><strong>Real-time matching active.</strong> Emergency requests are instantly matched with eligible nearby donors and blood banks based on blood group, city, and availability.</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>Blood <span>Inventory</span></h2>
+  {% if user and user.role in ['admin', 'hospital'] %}
+    <a class="btn btn-primary" href="{{ url_for('inventory_new') }}">+ Add Inventory</a>
+  {% endif %}
+</div>
+
+{% if user and user.role == 'donor' %}
+  <div class="info-banner">
+    👁 You are viewing blood inventory in read-only mode.
+  </div>
+{% endif %}
+
+{% if user and user.role == 'hospital' %}
+  <div class="info-banner">
+    🏥 Showing inventory for your hospital only. You can edit your own records.
+  </div>
+{% endif %}
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Hospital / Blood Bank</th>
+        <th>Blood Group</th>
+        <th>Units</th>
+        <th>Expiry Date</th>
+        <th>Last Updated</th>
+        {% if user and user.role in ['admin', 'hospital'] %}
+          <th>Actions</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in inventory %}
+        <tr>
+          <td><strong>{{ item.hospital.name }}</strong></td>
+          <td><span class="blood-group-tag">{{ item.blood_group }}</span></td>
+          <td>
+            <strong style="font-size:16px;">{{ item.units }}</strong>
+            <span style="color:var(--muted);font-size:12px;"> units</span>
+          </td>
+          <td>
+            {% if item.expiry_date %}
+              <span style="font-size:13px;">{{ item.expiry_date }}</span>
+            {% else %}
+              <span style="color:var(--muted);">—</span>
+            {% endif %}
+          </td>
+          <td style="color:var(--muted);font-size:13px;">
+            {{ item.updated_at.strftime('%Y-%m-%d') if item.updated_at else '—' }}
+          </td>
+          {% if user and user.role in ['admin', 'hospital'] %}
+            <td>
+              <div class="td-actions">
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('inventory_edit', item_id=item.id) }}">Edit</a>
+                <form class="inline" method="post" action="{{ url_for('inventory_delete', item_id=item.id) }}">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          {% endif %}
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6">
+            <div class="empty-state">
+              <div class="em-icon">📦</div>
+              <p>No inventory records found.</p>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

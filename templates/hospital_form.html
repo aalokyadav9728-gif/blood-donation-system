@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>{{ 'Edit' if hospital else 'Add' }} Hospital <span>/ Blood Bank</span></h2>
+  <a class="btn btn-secondary" href="{{ url_for('hospitals') }}">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="post" class="form-grid">
+    <div class="form-grid form-grid-2">
+      <div class="form-field" style="grid-column:1/-1;">
+        <label>Hospital / Blood Bank Name</label>
+        <input name="name" placeholder="e.g. Civil Hospital Aizawl" required value="{{ hospital.name if hospital else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>Type</label>
+        <select name="type">
+          <option value="hospital" {% if hospital and hospital.type == 'hospital' %}selected{% endif %}>Hospital</option>
+          <option value="blood_bank" {% if hospital and hospital.type == 'blood_bank' %}selected{% endif %}>Blood Bank</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>License Number</label>
+        <input name="license_no" placeholder="e.g. LIC-2024-001" required value="{{ hospital.license_no if hospital else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>Phone</label>
+        <input name="phone" placeholder="e.g. 0389-2322345" required value="{{ hospital.phone if hospital else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>City</label>
+        <input name="city" placeholder="e.g. Aizawl" required value="{{ hospital.city if hospital else '' }}" />
+      </div>
+      <div class="form-field" style="grid-column:1/-1;justify-content:flex-end;padding-top:4px;">
+        <label class="checkbox-field">
+          <input type="checkbox" name="verified" {% if hospital and hospital.verified %}checked{% endif %} />
+          Mark as Admin Verified
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">💾 Save</button>
+      <a class="btn btn-secondary" href="{{ url_for('hospitals') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

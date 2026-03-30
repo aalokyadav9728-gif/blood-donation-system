@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>Donors <span>Registry</span></h2>
+  <a class="btn btn-primary" href="{{ url_for('donor_new') }}">+ Add Donor</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>City</th>
+        <th>Blood Group</th>
+        <th>Last Donation</th>
+        <th>Eligible</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in donors %}
+        <tr>
+          <td><strong>{{ d.name }}</strong></td>
+          <td>{{ d.phone }}</td>
+          <td>{{ d.city }}</td>
+          <td><span class="blood-group-tag">{{ d.blood_group }}</span></td>
+          <td>{{ d.last_donation_date or '—' }}</td>
+          <td>
+            {% if d.eligible %}
+              <span class="badge badge-yes">Eligible</span>
+            {% else %}
+              <span class="badge badge-no">Not Eligible</span>
+            {% endif %}
+          </td>
+          <td>
+            {# Actions visible to admin only #}
+            {% if user and user.role == 'admin' %}
+              <div class="td-actions">
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('donor_edit', donor_id=d.id) }}">Edit</a>
+                <form class="inline" method="post" action="{{ url_for('donor_delete', donor_id=d.id) }}">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </div>
+            {% else %}
+              <span style="color:var(--muted);font-size:12px;">—</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <div class="em-icon">👤</div>
+              <p>No donors registered yet.</p>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

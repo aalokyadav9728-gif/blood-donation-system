@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>{{ 'Edit' if item else 'New' }} Blood <span>Request</span></h2>
+  <a class="btn btn-secondary" href="{{ url_for('requests_list') }}">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="post" class="form-grid">
+    <div class="form-grid form-grid-2">
+      <div class="form-field" style="grid-column:1/-1;">
+        <label>Requesting Hospital / Blood Bank</label>
+        <select name="hospital_id" required>
+          {% for h in hospitals %}
+            <option value="{{ h.id }}" {% if item and item.hospital_id == h.id %}selected{% endif %}>{{ h.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Blood Group Required</label>
+        <select name="blood_group" required>
+          {% for bg in blood_groups %}
+            <option value="{{ bg }}" {% if item and item.blood_group == bg %}selected{% endif %}>{{ bg }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Units Required</label>
+        <input type="number" name="units" min="1" placeholder="e.g. 2" required value="{{ item.units if item else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>City</label>
+        <input name="city" placeholder="e.g. Aizawl" required value="{{ item.city if item else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>Status</label>
+        <select name="status">
+          {% for s in statuses %}
+            <option value="{{ s }}" {% if item and item.status == s %}selected{% endif %}>{{ s.title() }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field" style="grid-column:1/-1;padding-top:4px;">
+        <label class="checkbox-field" style="color:var(--red-bright);">
+          <input type="checkbox" name="is_emergency" {% if item and item.is_emergency %}checked{% endif %} />
+          🚨 Mark as Emergency Request (triggers instant alerts)
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">💾 Submit Request</button>
+      <a class="btn btn-secondary" href="{{ url_for('requests_list') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

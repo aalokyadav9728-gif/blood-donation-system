@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>{{ 'Edit Donor' if donor else 'Add New Donor' }}</h2>
+  <a class="btn btn-secondary" href="{{ url_for('donors') }}">← Back to Donors</a>
+</div>
+
+<div class="form-card">
+  <form method="post" class="form-grid">
+    <div class="form-grid form-grid-2">
+      <div class="form-field">
+        <label>Full Name</label>
+        <input name="name" placeholder="e.g. Rahul Sharma" required value="{{ donor.name if donor else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input name="phone" placeholder="e.g. 9876543210" required value="{{ donor.phone if donor else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>City</label>
+        <input name="city" placeholder="e.g. Aizawl" required value="{{ donor.city if donor else '' }}" />
+      </div>
+      <div class="form-field">
+        <label>Blood Group</label>
+        <select name="blood_group" required>
+          {% for bg in blood_groups %}
+            <option value="{{ bg }}" {% if donor and donor.blood_group == bg %}selected{% endif %}>{{ bg }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Last Donation Date</label>
+        <input type="date" name="last_donation_date" value="{{ donor.last_donation_date if donor and donor.last_donation_date else '' }}" />
+      </div>
+      <div class="form-field" style="justify-content:flex-end;padding-bottom:4px;">
+        <label class="checkbox-field">
+          <input type="checkbox" name="eligible" {% if donor and donor.eligible %}checked{% endif %} />
+          Mark as Eligible Donor
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">💾 Save Donor</button>
+      <a class="btn btn-secondary" href="{{ url_for('donors') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

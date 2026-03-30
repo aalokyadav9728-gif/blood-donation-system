@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BloodNet — Blood Donation Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="brand">
+      <div class="brand-icon">🩸</div>
+      BloodNet
+    </a>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if user %}
+        {% if user.role == 'admin' %}
+          <a href="{{ url_for('donors') }}">Donors</a>
+        {% endif %}
+        <a href="{{ url_for('hospitals') }}">Hospitals</a>
+        <a href="{{ url_for('inventory') }}">Inventory</a>
+        <a href="{{ url_for('requests_list') }}">Requests</a>
+        <a href="{{ url_for('appointments_list') }}">Appointments</a>
+        <a href="{{ url_for('search') }}">Search</a>
+        {% if user.role in ['hospital', 'admin'] %}
+          <a href="{{ url_for('request_new') }}" class="emergency-link">🚨 Emergency</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="logout-link">
+          {{ user.role.title() }} · Logout
+        </a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for message in messages %}
+          <div class="flash-item">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  Blood Donation Management System &nbsp;·&nbsp; <span>BloodNet</span> &nbsp;·&nbsp; Saving Lives Every Day
+</footer>
+
+</body>
+</html>

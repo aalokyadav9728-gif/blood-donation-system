@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — BloodNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="icon">🩸</div>
+      <h1>Create Account</h1>
+      <p>Join BloodNet today</p>
+    </div>
+
+    <form action="/register" method="POST" class="form-grid">
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Choose a strong password" required />
+      </div>
+      <div class="form-field">
+        <label>Register As</label>
+        <select name="role" required>
+          <option value="donor">Donor</option>
+          <option value="hospital">Hospital / Blood Bank</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary"
+        style="margin-top:4px;width:100%;justify-content:center;padding:12px;font-size:15px;">
+        Create Account
+      </button>
+    </form>
+
+    <div class="register-link">
+      Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ 'Edit' if item else 'Add' }} Inventory</h2>
+  <form method="post" class="form">
+    <label>Hospital/Blood Bank
+      <select name="hospital_id" required>
+        {% for h in hospitals %}
+          <option value="{{ h.id }}" {% if item and item.hospital_id == h.id %}selected{% endif %}>{{ h.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Blood Group
+      <select name="blood_group" required>
+        {% for bg in blood_groups %}
+          <option value="{{ bg }}" {% if item and item.blood_group == bg %}selected{% endif %}>{{ bg }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Units
+      <input type="number" name="units" min="0" required value="{{ item.units if item else '' }}" />
+    </label>
+    <label>Expiry Date
+      <input type="date" name="expiry_date" value="{{ item.expiry_date if item and item.expiry_date else '' }}" />
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn secondary" href="{{ url_for('inventory') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

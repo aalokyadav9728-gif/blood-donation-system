@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title-row">
+  <h2>Donation <span>Appointments</span></h2>
+  <a class="btn btn-primary" href="{{ url_for('appointment_new') }}">+ Schedule Appointment</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Donor</th>
+        <th>Hospital / Blood Bank</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+        <tr>
+          <td><strong>{{ a.donor.name }}</strong></td>
+          <td>{{ a.hospital.name }}</td>
+          <td style="font-size:13px;">{{ a.appointment_date }}</td>
+          <td><span class="badge badge-{{ a.status }}">{{ a.status.title() }}</span></td>
+          <td>
+            <div class="td-actions">
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('appointment_edit', app_id=a.id) }}">Edit</a>
+              <form class="inline" method="post" action="{{ url_for('appointment_delete', app_id=a.id) }}">
+                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <div class="em-icon">📅</div>
+              <p>No appointments scheduled yet.</p>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
